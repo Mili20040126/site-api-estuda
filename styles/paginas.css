@@ -1,0 +1,944 @@
+/* =========================================================
+   paginas.css — estilos específicos de cada tela
+   ========================================================= */
+
+/* =========================================================
+   VISÃO GERAL
+   ========================================================= */
+
+/* 4 cards de números lado a lado */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 27px;
+}
+
+.card-numero {
+  padding: 18px 20px;
+}
+
+/* Card "Sua constância": fundo verde-claro e sem borda */
+.card-numero.destaque {
+  background: var(--cor-hora-focar);
+  border-color: var(--cor-hora-focar);
+}
+
+.card-numero-rotulo {
+  font-size: 12px;
+  color: var(--cor-rotulo);
+  margin-bottom: 8px;
+}
+
+.card-numero-valor {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.card-numero-valor span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--cor-rotulo);
+  margin-left: 6px;
+}
+
+.card-numero-detalhe {
+  font-size: 11.5px;
+  color: var(--cor-rotulo);
+}
+
+/* Duas colunas: conteúdo principal + coluna da direita (339px) */
+.painel-grade {
+  display: grid;
+  grid-template-columns: 1fr 339px;
+  gap: 25px;
+  align-items: start;
+}
+
+.painel-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.card-tarefas {
+  padding-bottom: 8px;
+}
+
+.card-tarefas .abas {
+  margin-bottom: 16px;
+}
+
+.lista-painel .item-tarefa {
+  padding: 15px 0;
+}
+
+/* "Um pouco a cada dia" */
+.secao-disciplinas-titulo {
+  margin: 12px 0 14px;
+}
+
+.disciplinas-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.card-disciplina-mini {
+  padding: 17px;
+}
+
+.disciplina-mini-topo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.disciplina-mini-topo h3 {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+.disciplina-mini-descricao {
+  font-size: 10.5px;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 18px;
+}
+
+.disciplina-mini-progresso {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 8px;
+}
+
+.disciplina-mini-progresso span:last-child {
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+/* Mini calendário da direita */
+.mini-calendario-setas {
+  display: flex;
+  gap: 2px;
+}
+
+.mini-calendario-setas button {
+  border: none;
+  background: none;
+  padding: 2px;
+  color: var(--cor-titulo);
+  display: grid;
+}
+
+.mini-calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0 0;
+  text-align: center;
+}
+
+.mini-calendario-semana {
+  font-size: 10px;
+  color: var(--cor-texto-suave);
+  padding-bottom: 14px;
+}
+
+.mini-calendario-dia {
+  height: 28px;
+  margin: 3px 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+  position: relative;
+}
+
+.mini-calendario-dia.hoje {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Dia com prova: fundo verde-claro + pontinho embaixo */
+.mini-calendario-dia.com-prova {
+  background: var(--cor-ativo-fundo);
+  color: var(--cor-aba-texto);
+}
+
+.mini-calendario-dia.com-prova::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cor-check);
+}
+
+.mini-calendario-rodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 10.5px;
+  color: var(--cor-texto-suave);
+}
+
+.mini-calendario-rodape span {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* "Prepare-se com calma" */
+.lista-provas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lista-provas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.prova-data {
+  width: 46px;
+  height: 48px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-ativo-texto);
+  flex-shrink: 0;
+}
+
+.prova-data strong {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.prova-data span {
+  font-size: 8px;
+  text-transform: uppercase;
+}
+
+.prova-disciplina {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+  margin: 4px 0 6px;
+}
+
+.prova-assunto {
+  font-size: 10.5px;
+  color: var(--cor-texto-apagado);
+}
+
+/* "Hora de focar?" */
+.card-hora-focar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cor-hora-focar);
+  border-radius: var(--raio);
+  padding: 18px 20px;
+}
+
+.card-hora-focar h2 {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--cor-hora-focar-texto);
+  margin-bottom: 6px;
+}
+
+.card-hora-focar p {
+  font-size: 10.5px;
+  color: var(--cor-texto-apagado);
+}
+
+.botao-play {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cor-superficie);
+  color: var(--cor-check);
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================
+   MINHAS TAREFAS (tabela)
+   ========================================================= */
+.card-tabela {
+  padding-bottom: 0;
+}
+
+.tabela-filtros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cor-divisoria);
+}
+
+.tabela-tarefas {
+  width: 100%;
+  border-collapse: collapse; /* junta as bordas das células */
+}
+
+.tabela-tarefas th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--cor-texto-suave);
+  padding: 22px 0 16px;
+  border-bottom: 1px solid var(--cor-divisoria);
+}
+
+.tabela-tarefas td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cor-divisoria);
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  vertical-align: middle;
+}
+
+.tabela-tarefas .coluna-check { width: 36px; }
+.tabela-tarefas .coluna-disciplina { width: 160px; }
+.tabela-tarefas .coluna-prazo { width: 133px; }
+.tabela-tarefas .coluna-prioridade { width: 100px; }
+.tabela-tarefas .coluna-acoes { width: 34px; text-align: right; }
+
+.tabela-titulo {
+  font-size: 13.5px;
+  color: var(--cor-texto);
+  margin-bottom: 5px;
+}
+
+.tabela-descricao {
+  font-size: 11.5px;
+  color: var(--cor-texto-apagado);
+}
+
+/* Prazo de hoje em destaque */
+.tabela-tarefas .prazo-hoje {
+  color: var(--cor-titulo);
+  font-weight: 500;
+}
+
+.botao-acoes {
+  border: none;
+  background: none;
+  color: var(--cor-texto-suave);
+  padding: 4px;
+  display: inline-grid;
+}
+
+.tabela-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 20px;
+  margin-top: 12px;
+  border-top: 1px solid var(--cor-divisoria);
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+}
+
+.tabela-rodape button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+  padding: 0;
+}
+
+/* =========================================================
+   LAYOUT COM PAINEL À DIREITA (Calendário e Disciplinas)
+   ========================================================= */
+.grade-com-painel {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 17px;
+  align-items: start;
+}
+
+.grade-com-painel > .card {
+  min-width: 0;
+  padding: 20px 18px;
+}
+
+.painel-lateral h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+  margin-bottom: 6px;
+}
+
+.painel-lateral-subtitulo {
+  font-size: 12.5px;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 14px;
+}
+
+.painel-lateral .item-tarefa {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.painel-lateral .caixa-selecao {
+  width: 16px;
+  height: 16px;
+}
+
+.painel-lateral .item-tarefa-titulo {
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+
+/* =========================================================
+   CALENDÁRIO
+   ========================================================= */
+.calendario-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.calendario-mes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendario-mes h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+}
+
+.botao-seta {
+  width: 28px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-superficie);
+  color: var(--cor-titulo);
+}
+
+.calendario-acoes {
+  display: flex;
+  gap: 6px;
+}
+
+.calendario-acoes .botao-secundario {
+  height: 37px;
+}
+
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 9.5px;
+  color: var(--cor-texto-suave);
+  padding: 0 0 6px 8px;
+}
+
+/* Grade de 7 colunas. As bordas formam as linhas da tabela. */
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--cor-divisoria);
+  border-left: 1px solid var(--cor-divisoria);
+}
+
+.calendario-dia {
+  min-height: 96px;
+  min-width: 0;
+  padding: 10px 6px 6px;
+  border-right: 1px solid var(--cor-divisoria);
+  border-bottom: 1px solid var(--cor-divisoria);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calendario-numero {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+  margin: 0 0 4px 8px;
+  width: fit-content;
+}
+
+/* Dias do mês anterior/seguinte: fundo cinza e número claro */
+.calendario-dia.fora-do-mes {
+  background: var(--cor-fora-do-mes);
+}
+
+.calendario-dia.fora-do-mes .calendario-numero {
+  color: var(--cor-numero-fora);
+  font-weight: 400;
+}
+
+/* Dia de hoje: fundo verde-claro, borda escura e número na bolinha */
+.calendario-dia.hoje {
+  background: var(--cor-ativo-fundo);
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -1px;
+}
+
+.calendario-dia.hoje .calendario-numero {
+  background: var(--cor-primaria);
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  margin-left: 0;
+}
+
+/* "Etiquetas" das tarefas dentro de cada dia */
+.calendario-tarefa {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* corta o texto com "..." */
+}
+
+.calendario-tarefa.alta  { background: var(--pilula-alta-fundo); color: var(--pilula-alta-texto); }
+.calendario-tarefa.media { background: var(--media-fundo); color: var(--media-texto); }
+.calendario-tarefa.baixa { background: var(--pilula-baixa-fundo); color: var(--baixa-texto); }
+.calendario-tarefa.feita {
+  background: var(--pilula-feita-fundo);
+  color: var(--pilula-feita-texto);
+  text-decoration: line-through;
+}
+
+.calendario-mais {
+  font-size: 9px;
+  color: var(--cor-texto-suave);
+  padding-left: 6px;
+}
+
+.calendario-legenda {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  margin: 14px 0 0;
+  font-size: 10.5px;
+  color: var(--cor-texto-suave);
+}
+
+.calendario-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.ponto.alta  { background: var(--ponto-alta); }
+.ponto.media { background: var(--ponto-media); }
+.ponto.baixa { background: var(--ponto-baixa); }
+.ponto.feita { background: var(--ponto-feita); }
+
+/* =========================================================
+   DISCIPLINAS
+   ========================================================= */
+.grade-disciplinas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* O card é um <button>: tiramos o visual padrão de botão */
+.card-disciplina {
+  text-align: left;
+  font: inherit;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s;
+}
+
+.card-disciplina:hover {
+  border-color: var(--cor-check-borda);
+}
+
+.card-disciplina.selecionada {
+  border: 2px solid var(--cor-primaria);
+  padding: 15px; /* compensa a borda mais grossa */
+}
+
+.card-disciplina h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+  margin: 14px 0 8px;
+}
+
+.card-disciplina-contagem {
+  font-size: 11px;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 16px;
+}
+
+.card-disciplina .barra-progresso {
+  height: 5px;
+}
+
+.card-disciplina-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 22px;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--cor-texto-apagado);
+}
+
+.card-disciplina-rodape strong {
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+/* Tempo restante no card "Hora de focar?" */
+.foco-tempo {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--cor-hora-focar-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   MEU PROGRESSO
+   ========================================================= */
+
+/* ---------- Gráfico "Entregas por semana" ---------- */
+.grafico-legenda {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  color: var(--cor-texto-suave);
+}
+
+.grafico-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.amostra {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.amostra.concluidas { background: var(--grafico-concluidas); }
+.amostra.pendentes  { background: var(--grafico-pendentes); }
+
+.grafico-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  height: 220px;
+  padding-top: 8px;
+}
+
+/* Linha de base, alinhada com o pé das barras */
+.grafico-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+.grafico-coluna {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 6px;
+}
+
+.grafico-coluna:hover {
+  background: var(--cor-fundo);
+}
+
+/* A pilha: número total em cima, pendentes no meio, concluídas no pé */
+.grafico-pilha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px; /* espaço entre os blocos (ajuda a separar as cores) */
+}
+
+.grafico-total {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+  margin-bottom: 4px;
+}
+
+.grafico-barra {
+  width: min(44px, 70%);
+  min-height: 4px;
+}
+
+.grafico-barra.concluidas { background: var(--grafico-concluidas); }
+.grafico-barra.pendentes  { background: var(--grafico-pendentes); }
+
+/* Só a ponta de cima da pilha é arredondada; o pé fica reto na base */
+.grafico-total + .grafico-barra {
+  border-radius: 4px 4px 0 0;
+}
+
+.grafico-rotulo {
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.grafico-coluna.atual .grafico-rotulo {
+  color: var(--cor-titulo);
+  font-weight: 600;
+}
+
+/* Caixinha ao passar o mouse */
+.grafico-dica {
+  position: absolute;
+  bottom: calc(100% - 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  font-size: 12px;
+  color: var(--cor-texto);
+  pointer-events: none;
+}
+
+.grafico-dica strong {
+  color: var(--cor-titulo);
+  margin-bottom: 2px;
+}
+
+.grafico-dica span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.grafico-nota {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--cor-texto-apagado);
+}
+
+/* ---------- Por disciplina ---------- */
+.lista-progresso-disciplinas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lista-progresso-disciplinas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progresso-disciplina-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.progresso-disciplina-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+}
+
+.progresso-disciplina-linha strong {
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+.progresso-disciplina-linha span {
+  color: var(--cor-texto-apagado);
+  font-size: 11.5px;
+}
+
+.progresso-disciplina-info .barra-progresso {
+  height: 6px;
+}
+
+/* ---------- O que falta fazer (prioridades) ---------- */
+.lista-prioridades {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-prioridades li {
+  display: grid;
+  grid-template-columns: 52px 1fr 24px;
+  align-items: center;
+  gap: 10px;
+}
+
+.lista-prioridades .etiqueta {
+  text-align: center;
+}
+
+.lista-prioridades strong {
+  text-align: right;
+  font-size: 13px;
+  color: var(--cor-titulo);
+}
+
+.prioridade-trilho {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cor-barra-fundo);
+  overflow: hidden;
+}
+
+.prioridade-barra {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.prioridade-barra.alta  { background: var(--alta-texto); }
+.prioridade-barra.media { background: var(--media-texto); }
+.prioridade-barra.baixa { background: var(--baixa-texto); }
+
+.texto-atrasadas {
+  color: var(--cor-erro) !important;
+}
+
+/* ---------- Provas e avaliações ---------- */
+.lista-proximas-provas {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.lista-proximas-provas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--cor-divisoria);
+}
+
+.lista-proximas-provas li div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lista-proximas-provas strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+.lista-proximas-provas li div span {
+  font-size: 11.5px;
+  color: var(--cor-texto-apagado);
+}
+
+.contagem-dias {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--cor-ativo-fundo);
+  color: var(--cor-ativo-texto);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.contagem-dias.perto {
+  background: var(--alta-fundo);
+  color: var(--alta-texto);
+}
+
+/* Duas colunas de números (Visão geral e Meu progresso) */
+.numeros.numeros-2 {
+  grid-template-columns: repeat(2, 1fr);
+}

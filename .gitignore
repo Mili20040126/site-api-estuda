@@ -1,0 +1,13 @@
+# Dependências (são reinstaladas com "npm install")
+/node_modules
+
+# Arquivos gerados pelo Next.js
+/.next/
+/out/
+
+# Variáveis de ambiente locais (podem conter dados sensíveis)
+.env*.local
+
+# Outros
+.DS_Store
+npm-debug.log*

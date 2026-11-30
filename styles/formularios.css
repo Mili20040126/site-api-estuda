@@ -1,0 +1,810 @@
+/* =========================================================
+   formularios.css — formulários, janelas (modais), login,
+   cadastro, configurações, menu "⋯" e cronômetro
+   ---------------------------------------------------------
+   Estas telas não existiam no protótipo: seguem o mesmo
+   visual (cards, verde principal, mesmas fontes e cores).
+   ========================================================= */
+
+/* ---------- Botões extras ---------- */
+.botao-largo {
+  width: 100%;
+  justify-content: center;
+  height: 46px;
+}
+
+.botao-medio {
+  height: 40px;
+  padding: 0 18px;
+  gap: 8px;
+}
+
+.botao-primario:disabled,
+.botao-perigo:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.botao-perigo {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-erro);
+  color: var(--cor-superficie);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* Botão "invisível": parece texto, mas é clicável (ex.: título da tarefa) */
+.botao-texto {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.botao-texto span {
+  display: block;
+}
+
+.botao-texto:hover .item-tarefa-titulo,
+.botao-texto:hover .tabela-titulo {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Contorno visível ao navegar pelo teclado (Tab) — acessibilidade */
+:focus-visible {
+  outline: 2px solid var(--cor-check);
+  outline-offset: 2px;
+}
+
+/* ---------- Campos de formulário ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Dois campos lado a lado */
+.formulario-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.campo-rotulo {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+  padding: 0;
+}
+
+.campo-input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 13.5px;
+  width: 100%;
+}
+
+.campo-input::placeholder {
+  color: var(--cor-texto-apagado);
+}
+
+.campo-input:focus {
+  outline: none;
+  border-color: var(--cor-check);
+  box-shadow: 0 0 0 3px var(--cor-ativo-fundo);
+}
+
+
+/* Campo com erro: borda e mensagem vermelhas */
+.com-erro .campo-input {
+  border-color: var(--cor-erro);
+}
+
+.campo-erro {
+  font-size: 11.5px;
+  color: var(--cor-erro);
+}
+
+.campo-dica {
+  font-size: 11.5px;
+  color: var(--cor-texto-apagado);
+}
+
+.erro-formulario {
+  padding: 10px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  font-size: 12.5px;
+}
+
+.mensagem-sucesso {
+  font-size: 12.5px;
+  color: var(--baixa-texto);
+  margin-right: auto;
+}
+
+.texto-apoio {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cor-texto-apagado);
+}
+
+.texto-apoio strong {
+  color: var(--cor-titulo);
+  font-weight: 500;
+}
+
+/* Botões no fim do formulário (Cancelar / Salvar) */
+.formulario-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.formulario-acoes .botao-secundario {
+  height: 40px;
+}
+
+/* Prioridade: botões de rádio com o visual das etiquetas */
+.opcoes-prioridade {
+  display: flex;
+  gap: 8px;
+}
+
+.opcao-prioridade {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.55;
+  position: relative;
+}
+
+/* Esconde a bolinha do rádio, mas o input continua funcionando (teclado) */
+.opcao-prioridade input,
+.opcao-cor input,
+.opcao-tema input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcao-prioridade.alta  { background: var(--alta-fundo);  color: var(--alta-texto); }
+.opcao-prioridade.media { background: var(--media-fundo); color: var(--media-texto); }
+.opcao-prioridade.baixa { background: var(--baixa-fundo); color: var(--baixa-texto); }
+
+.opcao-prioridade.marcada {
+  opacity: 1;
+  border-color: currentColor;
+}
+
+.opcao-prioridade:has(input:focus-visible),
+.opcao-cor:has(input:focus-visible),
+.opcao-tema:has(input:focus-visible) {
+  outline: 2px solid var(--cor-check);
+  outline-offset: 2px;
+}
+
+/* Escolha de cor da disciplina */
+.opcoes-cor {
+  display: flex;
+  gap: 8px;
+}
+
+.opcao-cor {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.opcao-cor.marcada {
+  border-color: currentColor;
+}
+
+.previa-disciplina {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+/* ---------- Janela (modal) ---------- */
+.modal {
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+}
+
+/* ::backdrop = o fundo escuro atrás da janela */
+.modal::backdrop {
+  background: var(--cor-sobreposicao);
+}
+
+.modal-caixa {
+  padding: 24px;
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+  margin-bottom: 4px;
+}
+
+.modal-cabecalho p {
+  font-size: 13px;
+  color: var(--cor-texto-apagado);
+}
+
+.modal-fechar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---------- Cronômetro de foco ---------- */
+.cronometro {
+  text-align: center;
+}
+
+.cronometro-tempo {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: var(--cor-titulo);
+  margin: 18px 0 14px;
+  font-variant-numeric: tabular-nums; /* números com a mesma largura: não "pulam" */
+}
+
+.cronometro-barra {
+  height: 6px;
+  margin-bottom: 10px;
+}
+
+.cronometro-acoes {
+  justify-content: center;
+}
+
+/* ---------- Menu "⋯" de cada tarefa ---------- */
+.menu-acoes {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-acoes-lista {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: 140px;
+  padding: 6px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-acoes-lista button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+  color: var(--cor-texto);
+  text-align: left;
+}
+
+.menu-acoes-lista button:hover {
+  background: var(--cor-fundo);
+}
+
+.menu-acoes-lista .perigo {
+  color: var(--cor-erro);
+}
+
+/* ---------- Login e cadastro ---------- */
+.entrada {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.entrada-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 36px 32px 28px;
+}
+
+.entrada-logo {
+  margin-bottom: 28px;
+}
+
+.entrada-titulo {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--cor-titulo);
+  margin-bottom: 6px;
+}
+
+.entrada-subtitulo {
+  font-size: 13.5px;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 24px;
+}
+
+.entrada-rodape {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.entrada-rodape a {
+  color: var(--cor-foco-link);
+  font-weight: 600;
+}
+
+.aviso-exemplo {
+  margin-top: 20px;
+  padding: 10px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--media-fundo);
+  color: var(--media-texto);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ---------- Configurações ---------- */
+.configuracoes {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.configuracoes .titulo-secao {
+  margin-bottom: 16px;
+}
+
+.configuracoes-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.configuracoes-coluna .texto-apoio {
+  margin-bottom: 14px;
+}
+
+.opcoes-tema {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opcao-tema {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  position: relative;
+}
+
+.opcao-tema.ativa {
+  background: var(--cor-ativo-fundo);
+  border-color: var(--cor-check);
+  color: var(--cor-ativo-texto);
+  font-weight: 600;
+}
+
+/* ---------- Ajustes em peças que viraram clicáveis ---------- */
+
+/* "Começar a focar" agora é um <button> */
+.card-foco-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+/* Saudação do topo agora é link para Configurações */
+.saudacao:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.menu-secundario a.ativo {
+  color: var(--cor-ativo-texto);
+  font-weight: 600;
+}
+
+/* Etiquetas do calendário agora são <button> */
+button.calendario-tarefa {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+}
+
+button.calendario-tarefa:hover {
+  filter: brightness(0.96);
+}
+
+/* =========================================================
+   SELETORES PRÓPRIOS (lista, data e horário)
+   components/Seletores.js
+   ========================================================= */
+
+/* A janela precisa deixar a caixinha "vazar" para fora dela */
+.modal {
+  overflow: visible;
+}
+
+.seletor-proprio {
+  position: relative; /* a caixinha se posiciona em relação a este bloco */
+}
+
+/* O campo (botão) que mostra o valor escolhido */
+.seletor-botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.seletor-botao svg {
+  flex-shrink: 0;
+  color: var(--cor-texto-suave);
+}
+
+.seletor-botao[aria-expanded="true"] {
+  border-color: var(--cor-check);
+  box-shadow: 0 0 0 3px var(--cor-ativo-fundo);
+}
+
+.seletor-vazio {
+  color: var(--cor-texto-apagado);
+}
+
+/* Variante usada nas barras de filtro (Minhas tarefas, Calendário, Disciplinas) */
+.seletor-filtro {
+  height: 37px;
+  min-width: 170px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-superficie);
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--cor-titulo);
+}
+
+/* A caixinha que abre (lista, calendário ou horário) */
+.seletor-caixa {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  padding: 6px;
+}
+
+/* Sem espaço embaixo: abre para cima */
+.seletor-caixa.para-cima {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+/* ---------- Lista de opções ---------- */
+.seletor-lista {
+  list-style: none;
+  margin: 0;
+  min-width: 100%;
+  max-height: 264px;
+  overflow-y: auto;
+}
+
+.seletor-filtro + .seletor-lista {
+  left: auto;
+  right: 0; /* nos filtros (à direita da tela), a lista alinha pela direita */
+}
+
+.seletor-opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Destaque suave na cor do tema (no lugar do azul do Windows) */
+.seletor-opcao:hover,
+.seletor-opcao.ativa {
+  background: var(--cor-fundo);
+}
+
+.seletor-opcao.marcada {
+  color: var(--cor-ativo-texto);
+  font-weight: 600;
+}
+
+.seletor-opcao svg {
+  color: var(--cor-check);
+}
+
+/* ---------- Calendário (escolher data) ---------- */
+.calendario-popover {
+  width: 272px;
+  padding: 12px;
+}
+
+.calendario-popover-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.calendario-popover-topo strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cor-titulo);
+}
+
+.calendario-popover-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendario-popover-semana {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--cor-texto-suave);
+  padding: 4px 0 6px;
+}
+
+.calendario-popover-dia {
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--cor-texto);
+}
+
+.calendario-popover-dia:hover {
+  background: var(--cor-fundo);
+}
+
+.calendario-popover-dia.fora {
+  color: var(--cor-numero-fora);
+}
+
+/* Hoje: contorno verde */
+.calendario-popover-dia.hoje {
+  box-shadow: inset 0 0 0 1.5px var(--cor-check);
+  font-weight: 600;
+}
+
+/* Dia escolhido: fundo verde */
+.calendario-popover-dia.marcada {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendario-popover-rodape {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cor-divisoria);
+}
+
+.botao-texto-link {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cor-foco-link);
+}
+
+.botao-texto-link:hover {
+  background: var(--cor-fundo);
+}
+
+/* ---------- Horário (duas colunas: horas e minutos) ---------- */
+.hora-popover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 150px;
+}
+
+.hora-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.hora-coluna + .hora-coluna {
+  border-left: 1px solid var(--cor-divisoria);
+  padding-left: 6px;
+}
+
+.hora-opcao {
+  flex-shrink: 0;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--cor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.hora-opcao:hover {
+  background: var(--cor-fundo);
+}
+
+.hora-opcao.marcada {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Barras de rolagem finas, na cor do tema (Chrome, Edge e Firefox) */
+.seletor-lista,
+.hora-coluna {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-check-borda) transparent;
+}
+
+/* ---------- Botão Sair no topo ---------- */
+.botao-sair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 41px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+.botao-sair:hover {
+  color: var(--cor-erro);
+}
+
+/* ---------- Cronômetro: fase (foco / descanso) ---------- */
+.cronometro-fase {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cor-ativo-fundo);
+  color: var(--cor-ativo-texto);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.cronometro .texto-apoio {
+  margin: 4px 0 6px;
+}
+
+/* No descanso, a barra e a etiqueta usam um tom mais claro (areia) */
+.cronometro.em-descanso .cronometro-fase {
+  background: var(--disc-areia-fundo);
+  color: var(--disc-areia-texto);
+}
+
+.cronometro.em-descanso .cronometro-barra span {
+  background: var(--disc-areia-texto);
+}
+
+/* Card "Hora de focar?" no descanso */
+.card-hora-focar.em-descanso {
+  background: var(--disc-areia-fundo);
+}
+
+/* Link "Criar disciplina" dentro da dica do campo */
+.campo-dica .botao-texto-link {
+  padding: 0;
+  font-size: inherit;
+}

@@ -1,0 +1,232 @@
+/* =========================================================
+   componentes.css — peças pequenas usadas em várias telas
+   (cards, botões, etiquetas, abas, caixinhas de seleção...)
+   ========================================================= */
+
+/* ---------- Card: caixa branca com borda ---------- */
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 24px;
+}
+
+.card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.card-cabecalho h2,
+.titulo-secao {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+.link-ver-todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--cor-link);
+}
+
+/* ---------- Botão principal (verde) ---------- */
+.botao-primario {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 53px;
+  padding: 0 19px;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-primaria);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.botao-primario:hover {
+  background: var(--cor-primaria-hover);
+}
+
+/* Botão branco com borda (ex.: "Hoje" no calendário) */
+.botao-secundario {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+  color: var(--cor-titulo);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Etiqueta de prioridade (Alta / Média / Baixa / Feita) ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.etiqueta.alta  { background: var(--alta-fundo);  color: var(--alta-texto); }
+.etiqueta.media { background: var(--media-fundo); color: var(--media-texto); }
+.etiqueta.baixa,
+.etiqueta.feita { background: var(--baixa-fundo); color: var(--baixa-texto); }
+
+/* ---------- Caixinha de seleção (checkbox) personalizada ----------
+   Escondemos a aparência padrão do navegador (appearance: none)
+   e desenhamos a nossa, mantendo o <input type="checkbox"> real,
+   que funciona com teclado e leitores de tela. */
+.caixa-selecao {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  border: 1.5px solid var(--cor-check-borda);
+  border-radius: 4px;
+  background: var(--cor-superficie);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.caixa-selecao:checked {
+  background: var(--cor-check);
+  border-color: var(--cor-check);
+}
+
+/* O "✓" é desenhado com uma borda girada */
+.caixa-selecao:checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.caixa-selecao:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* ---------- Abas (Hoje / Esta semana / Concluídas...) ---------- */
+.abas {
+  display: flex;
+  gap: 4px;
+}
+
+.aba {
+  height: 33px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--cor-texto-suave);
+}
+
+.aba.ativa {
+  background: var(--cor-aba-fundo);
+  color: var(--cor-aba-texto);
+  font-weight: 600;
+}
+
+
+/* ---------- Ícone quadrado de disciplina (letra colorida) ---------- */
+.icone-disciplina {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ---------- Barra de progresso ---------- */
+.barra-progresso {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--cor-barra-fundo);
+  overflow: hidden;
+}
+
+.barra-progresso span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cor-primaria);
+  transition: width 0.3s;
+}
+
+/* ---------- Lista de tarefas simples (Visão geral, painel "Hoje") ---------- */
+.lista-tarefas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item-tarefa {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 0;
+  border-top: 1px solid var(--cor-divisoria);
+}
+
+.item-tarefa-textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-tarefa-titulo {
+  font-size: 13.5px;
+  color: var(--cor-texto);
+  margin-bottom: 5px;
+}
+
+.item-tarefa-info {
+  font-size: 11.5px;
+  color: var(--cor-texto-apagado);
+}
+
+/* Tarefa concluída fica riscada e mais clara */
+.concluida .item-tarefa-titulo,
+.concluida .tabela-titulo {
+  text-decoration: line-through;
+  color: var(--cor-texto-apagado);
+}
+
+/* ---------- Mensagem de incentivo (rodapé das listas) ---------- */
+.mensagem-incentivo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--cor-texto-apagado);
+}
+
+/* ---------- Estados: carregando, vazio e erro ---------- */
+.estado {
+  padding: 28px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cor-texto-apagado);
+}
+
+.estado.erro {
+  color: var(--alta-texto);
+}

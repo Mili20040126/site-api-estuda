@@ -1,0 +1,251 @@
+/* =========================================================
+   layout.css — estrutura que se repete em todas as telas:
+   menu lateral, barra do topo e cabeçalho da página
+   ========================================================= */
+
+/* A tela é dividida em duas colunas: menu (fixo) + conteúdo */
+.app {
+  display: grid;
+  grid-template-columns: var(--largura-menu) 1fr;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------
+   MENU LATERAL
+   --------------------------------------------------------- */
+.menu-lateral {
+  background: var(--cor-superficie);
+  padding: 36px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  /* "sticky" faz o menu ficar parado enquanto o conteúdo rola */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--cor-logo);
+  margin-bottom: 32px;
+}
+
+/* O pontinho verde ao lado do nome */
+.logo-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-check);
+  margin-top: 6px;
+}
+
+.menu-titulo {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--cor-texto-suave);
+  margin-bottom: 8px;
+}
+
+.menu-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--raio-pequeno);
+  font-size: 14px;
+  white-space: nowrap; /* impede o texto de quebrar em duas linhas */
+  color: var(--cor-texto-suave);
+  transition: background 0.15s;
+}
+
+.menu-item:hover {
+  background: var(--cor-fundo);
+}
+
+/* Item da página atual (a classe é colocada pelo JavaScript) */
+.menu-item.ativo {
+  background: var(--cor-ativo-fundo);
+  color: var(--cor-ativo-texto);
+  font-weight: 600;
+}
+
+.menu-item svg {
+  flex-shrink: 0;
+}
+
+/* Contador ao lado de "Minhas tarefas" */
+.menu-contador {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Parte de baixo do menu (card de foco + configurações).
+   margin-top: auto empurra esse bloco para o final da coluna. */
+.menu-rodape {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.card-foco {
+  background: var(--cor-foco-fundo);
+  border-radius: var(--raio);
+  padding: 20px 18px;
+  color: var(--cor-foco-texto);
+  margin-bottom: 20px;
+}
+
+.card-foco svg {
+  margin-bottom: 14px;
+}
+
+.card-foco strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card-foco p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--cor-texto-apagado);
+  margin-bottom: 14px;
+}
+
+.card-foco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-foco-link);
+}
+
+.menu-secundario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-secundario a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------------------------------------------------------
+   ÁREA PRINCIPAL
+   --------------------------------------------------------- */
+.conteudo {
+  padding: 30px 36px 48px;
+  min-width: 0; /* evita que tabelas largas "estourem" a coluna */
+}
+
+/* Barra do topo: caminho (breadcrumb) à esquerda, busca e usuário à direita */
+.barra-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.caminho {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.caminho strong {
+  font-weight: 500;
+  color: var(--cor-titulo);
+}
+
+.busca {
+  margin-left: auto; /* empurra a busca e o que vem depois para a direita */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 291px;
+  height: 41px;
+  padding: 0 14px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto-apagado);
+}
+
+.busca input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--cor-texto);
+  background: transparent;
+}
+
+.busca input::placeholder {
+  color: var(--cor-texto-apagado);
+}
+
+.botao-icone {
+  width: 42px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  background: var(--cor-superficie);
+  border: none;
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-titulo);
+}
+
+.saudacao {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-titulo);
+  margin-left: 2px;
+}
+
+/* Cabeçalho da página: título + subtítulo + botão principal */
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.cabecalho-pagina h1 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--cor-titulo);
+  margin-bottom: 6px;
+}
+
+.cabecalho-pagina p {
+  font-size: 14.5px;
+  color: var(--cor-texto-apagado);
+}
